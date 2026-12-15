@@ -151,3 +151,556 @@
       color: var(--text-primary);
       margin-bottom: 12px;
     }
+
+    .manifesto-box p:last-child {
+      margin-bottom: 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-amber);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-rust);
+      border-color: var(--accent-rust);
+      color: #ffffff;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-amber);
+      background-color: #322b26;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-rust);
+      border-color: var(--accent-rust);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-rust-hover);
+      border-color: var(--accent-rust-hover);
+    }
+
+    /* Daily 06:30 Draft Preview */
+    .draft-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .draft-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-tab {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .topic-tab.active {
+      background-color: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #141210;
+    }
+
+    .draft-article h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .draft-meta {
+      font-size: 0.85rem;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+    }
+
+    .draft-body {
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .image-prompt-box {
+      background-color: var(--bg-primary);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 4px;
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .image-prompt-box strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 9, 8, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      max-width: 640px;
+      width: 100%;
+      padding: 26px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .modal-text {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    footer {
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">GRAVEL<span>PIRATES</span></a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#manifest">Haltung</a>
+        <a href="#rubriken">Rubriken</a>
+        <a href="#tagesentwurf">06:30 Entwurf</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="manifest">
+      <div class="container">
+        <span class="eyebrow">gravelpirates.com • Schotter statt Geschwafel</span>
+        <h1>Raus aus dem Asphalt. Rein ins Echte.</h1>
+        <p class="hero-lead">
+          Ungeteerte Pisten, verlässlicher Stahl, ehrliche Praxis am Lagerfeuer und ein ruhiger Kopf, wenn draußen das Wetter dreht – trocken kommentiert und ohne Hochglanz-Gerede.
+        </p>
+
+        <div class="manifesto-box">
+          <h2>Was hier zählt</h2>
+          <p>
+            Hier spricht kein glattpolierter Jungspund mit Protein-Shaker und Weck-App, sondern einer, der Wind, Schotter, nasse Stiefel und lange Abende kennt. Kraft muss im Alltag und im Gelände tragen – beim Holzmachen, beim Freischaufeln oder auf langen Etappen –, nicht vor dem Badezimmerspiegel.
+          </p>
+          <p>
+            Wenn draußen alles hakt, wird gearbeitet und trocken eingeordnet. Und wenn der Tag rum ist, gehört zum Feierabend ein ehrliches Glas, Rauch oder starker Kaffee ohne Theater.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubriken">
+      <div class="container">
+        <div class="section-header">
+          <h2>Die fünf Rubriken</h2>
+          <p>Filter wählen und Beitragsvorschau öffnen</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Rubriken filtern">
+          <button class="filter-btn active" data-filter="all">Alle</button>
+          <button class="filter-btn" data-filter="Offroad & Overlanding">Offroad &amp; Overlanding</button>
+          <button class="filter-btn" data-filter="Camp & Survival">Camp &amp; Survival</button>
+          <button class="filter-btn" data-filter="Stahl & Werkbank">Stahl &amp; Werkbank</button>
+          <button class="filter-btn" data-filter="Frischluft & Resilienz">Frischluft &amp; Resilienz</button>
+          <button class="filter-btn" data-filter="Feuer & Glas">Feuer &amp; Glas</button>
+        </div>
+
+        <div class="grid" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <section id="tagesentwurf">
+      <div class="container">
+        <div class="section-header">
+          <h2>Täglicher Entwurf (06:30 Uhr)</h2>
+          <p>Rotierender Themen-Entwurf zur Prüfung und Freigabe</p>
+        </div>
+
+        <div class="draft-panel">
+          <div class="draft-controls">
+            <div class="topic-tabs" id="topic-tabs"></div>
+            <button class="btn btn-primary" id="copy-draft-btn" type="button">Entwurf kopieren</button>
+          </div>
+
+          <article class="draft-article" id="draft-content"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>gravelpirates.com</strong> — Dunkle Erdtöne, klare Kante, eigene Freigabe vor dem Livegang.</div>
+      <div>Entwürfe landen erst nach Prüfung in den veröffentlichten Beiträgen.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="card-tag" id="modal-category"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button class="modal-close" id="modal-close-btn" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-text" id="modal-body"></div>
+      <div class="image-prompt-box" id="modal-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const pillars = [
+      {
+        category: "Offroad & Overlanding",
+        title: "Reifendruck, Schotter und kühler Kopf",
+        summary: "Warum auf grobem Untergrund eine ruhige Hand am Lenkrad mehr bringt als das teuerste Fahrwerk-Upgrade.",
+        details: "Auf langen Schotterstrecken und nassen Pisten trennt sich schnell, was wirklich hält. Statt hektischer Manöver zählt sauberer Reifendruck, vorausschauendes Fahren und ein Fahrzeug, das sich im Zweifel mit Bordmitteln reparieren lässt.",
+        tip: "Praxis-Notiz: Vor der Tour Werkzeug, Abschleppmaterial und Reifendruckprüfer griffbereit verstauen, statt alles unter Gepäck zu begraben."
+      },
+      {
+        category: "Camp & Survival",
+        title: "Feuerstelle, Tarp und Schlaf ohne Drama",
+        summary: "Trockenes Brennholz, sauber abgespannte Plane und ein Lager, das auch bei Wind und Regen funktioniert.",
+        details: "Ein gutes Camp braucht keine blinkende Lichterkette, sondern Windschutz, trockenes Anzündholz und Ordnung im Gepäck. Wer bei Tageslicht sauber aufbaut, flucht nachts im Regen deutlich seltener.",
+        tip: "Praxis-Notiz: Schnüre mit Spannknoten versehen, die sich auch mit klammen Fingern lösen lassen."
+      },
+      {
+        category: "Stahl & Werkbank",
+        title: "Klingen, Stiele und ehrliche Patina",
+        summary: "Messer und Äxte sind Arbeitsgeräte – Kratzer gehören dazu, stumpfe Schneiden nicht.",
+        details: "Ein verlässliches Messer und eine ordentliche Axt ersetzen keine Technik, machen saubere Arbeit aber spürbar leichter. Nach dem Einsatz kurz reinigen, trocknen und leicht ölen – fertig.",
+        tip: "Praxis-Notiz: Schneide regelmäßig abziehen, bevor sie komplett rund ist – spart Zeit und Nerven."
+      },
+      {
+        category: "Frischluft & Resilienz",
+        title: "Draußen sein statt Lärm im Kopf",
+        summary: "Strecke machen, frische Luft atmen und den Kopf sortieren – ganz ohne Buzzword-Programm.",
+        details: "Wer den ganzen Tag vor Bildschirmen sitzt oder durch den Alltag gehetzt wird, merkt draußen schnell, was gut tut: Bewegung im Gelände, frische Luft, verlässliche Ausdauer und Ruhe ohne Dauerbeschallung.",
+        tip: "Praxis-Notiz: Schon eine zügige Runde zu Fuß oder mit dem Rad im Freien ohne Handy-Lärm verändert den Tag."
+      },
+      {
+        category: "Feuer & Glas",
+        title: "Feierabend am Feuer mit Maß",
+        summary: "Zigarre, Rum oder Whisky nach getaner Arbeit – ruhig, unaufgeregt und ohne Fachchinesisch.",
+        details: "Wenn das Lager steht oder die Etappe beendet ist, darf der Gang einen Gang runterschalten. Ein guter Dram, ein kräftiger Kaffee oder eine Zigarre passen dann, wenn nichts mehr eilt.",
+        tip: "Praxis-Notiz: Zeit nehmen, langsamer trinken und den Moment genießen statt ihn für andere zu inszenieren."
+      }
+    ];
+
+    const dailyDrafts = [
+      {
+        topic: "Messer",
+        headline: "Voller Erl oder Klappmesser? Hauptsache die Klinge hält, was sie verspricht",
+        meta: "Rubrik: Stahl & Werkbank • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
+        body: "Auf dem Papier klingen viele neue Messer wie Raumschifftechnik – im echten Einsatz zählt am Ende, ob die Klinge sauber schneidet, im Griff sicher liegt und sich unterwegs wieder scharf machen lässt.\n\nWenn du Holz spalten oder zähes Material bearbeiten willst, merkst du schnell, wo Marketing-Hype aufhört und solider Stahl anfängt. Lieber ein ehrliches Werkzeug mit Charakter als ein Vitrinenstück mit zu vielen Versprechen.",
+        imagePrompt: "Moody editorial photograph in dark earth tones, weathered man around 50 with salt-and-pepper beard in dark waxed jacket inspecting a sturdy bushcraft knife by a dim wooden workbench, natural side light, no text."
+      },
+      {
+        topic: "Camp-Lifehack",
+        headline: "Warum das beste Camp-Setup schon vor der Dämmerung steht",
+        meta: "Rubrik: Camp & Survival • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
+        body: "Nichts testet die Geduld zuverlässiger als ein Lageraufbau im Halbdunkel, wenn der Wind auffrischt und die Hälfte der Ausrüstung irgendwo ganz unten liegt.\n\nWer den Platz früh wählt, Windrichtung und Boden prüft und Feuerholz rechtzeitig zusammensucht, hat abends Ruhe. Das ist kein Geheimwissen, sondern schlicht Erfahrung aus zu vielen hastigen Abenden.",
+        imagePrompt: "Dark earth-toned outdoor scene at dusk in rugged highlands, canvas tarp and camp setup beside a classic off-road vehicle, glowing embers in a small fire pit, overcast moody atmosphere, no text."
+      },
+      {
+        topic: "Frischluft",
+        headline: "Kopf aus dem Lärm, Füße auf den Boden",
+        meta: "Rubrik: Frischluft & Resilienz • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
+        body: "Für einen klaren Kopf braucht es selten ein neues Trend-Ritual – oft reicht ein langer Weg durch frische Luft, ehrliche Bewegung und ein paar Stunden ohne ständiges Piepen.\n\nGerade wer viel Verantwortung trägt und ständig erreichbar ist, merkt nach zwei Stunden draußen: Belastbarkeit entsteht durch echte Erfahrung und Erholung, nicht durch laute Sprüche.",
+        imagePrompt: "Atmospheric dark earth-toned landscape in misty mountain terrain, weathered man around 50 in dark outdoor gear walking along a gravel trail, muted slate and moss tones, realistic photography, no text."
+      },
+      {
+        topic: "Genuss am Feuer",
+        headline: "Wenn die Etappe zu Ende ist, wird das Glas ruhiger",
+        meta: "Rubrik: Feuer & Glas • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
+        body: "Nach einer langen Strecke braucht niemand eine Vorlesung über Geschmacksnoten – ein guter Rum, ein charaktervoller Whisky oder eine Zigarre am ruhigen Feuer passen genau dann, wenn der Tag erledigt ist.\n\nKein Getue, kein Angeber-Vokabular: einfach ein sauberer Abschluss mit Haltung und Zeit.",
+        imagePrompt: "Warm dark earth-toned evening scene, heavy glass with amber whisky and a lit cigar resting on dark wood beside low glowing fire embers, moody club-like lighting, no text."
+      }
+    ];
+
+    const gridEl = document.getElementById("cards-grid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const topicTabsEl = document.getElementById("topic-tabs");
+    const draftContentEl = document.getElementById("draft-content");
+    const copyDraftBtn = document.getElementById("copy-draft-btn");
+
+    const modalEl = document.getElementById("detail-modal");
+    const modalCategoryEl = document.getElementById("modal-category");
+    const modalTitleEl = document.getElementById("modal-title");
+    const modalBodyEl = document.getElementById("modal-body");
+    const modalNoteEl = document.getElementById("modal-note");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+
+    let activeDraftIndex = 0;
+
+    function renderCards(filterCategory = "all") {
+      gridEl.innerHTML = "";
+      const filtered = filterCategory === "all"
+        ? pillars
+        : pillars.filter(item => item.category === filterCategory);
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="card-tag">${item.category}</span>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div>
+            <button class="btn" type="button">Beitrag öffnen</button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => openModal(item));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      modalCategoryEl.textContent = item.category;
+      modalTitleEl.textContent = item.title;
+      modalBodyEl.textContent = item.details;
+      modalNoteEl.innerHTML = `<strong>Hinweis</strong>${item.tip}`;
+      modalEl.classList.add("open");
+    }
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+    }
+
+    function renderTopicTabs() {
+      topicTabsEl.innerHTML = "";
+      dailyDrafts.forEach((draft, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `topic-tab ${idx === activeDraftIndex ? "active" : ""}`;
+        btn.textContent = draft.topic;
+        btn.addEventListener("click", () => {
+          activeDraftIndex = idx;
+          renderTopicTabs();
+          renderDraft();
+        });
+        topicTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderDraft() {
+      const draft = dailyDrafts[activeDraftIndex];
+      draftContentEl.innerHTML = `
+        <h3>${draft.headline}</h3>
+        <div class="draft-meta">${draft.meta}</div>
+        <div class="draft-body">${draft.body}</div>
+        <div class="image-prompt-box">
+          <strong>Bild-Prompt (dunkle Erdtöne)</strong>
+          ${draft.imagePrompt}
+        </div>
+      `;
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    copyDraftBtn.addEventListener("click", async () => {
+      const draft = dailyDrafts[activeDraftIndex];
+      const plainText = `${draft.headline}\n\n${draft.body}\n\nBild-Prompt: ${draft.imagePrompt}`;
+      try {
+        await navigator.clipboard.writeText(plainText);
+        const oldText = copyDraftBtn.textContent;
+        copyDraftBtn.textContent = "Kopiert";
+        setTimeout(() => {
+          copyDraftBtn.textContent = oldText;
+        }, 1600);
+      } catch {
+        copyDraftBtn.textContent = "Kopieren nicht möglich";
+      }
+    });
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderCards();
+    renderTopicTabs();
+    renderDraft();
+  </script>
+</body>
+</html>
