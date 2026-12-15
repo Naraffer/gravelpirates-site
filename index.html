@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAVELPIRATES — Schotter statt Geschwafel</title>
+  <style>
+    :root {
+      --bg-primary: #141210;
+      --bg-surface: #1e1a17;
+      --bg-surface-elevated: #28231f;
+      --border-subtle: #383029;
+      --text-primary: #ece6dc;
+      --text-muted: #b3a898;
+      --accent-rust: #c85a32;
+      --accent-amber: #b8863b;
+      --accent-rust-hover: #df693d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-amber);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(20, 18, 16, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--accent-rust);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* Hero & Manifest */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+
+    .manifesto-box {
+      background-color: var(--bg-surface);
+      border-left: 4px solid var(--accent-rust);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 24px;
+      border-radius: 4px;
+      max-width: 76ch;
+    }
+
+    .manifesto-box h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 10px;
+    }
+
+    .manifesto-box p {
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
