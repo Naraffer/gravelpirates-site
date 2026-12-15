@@ -47,7 +47,6 @@
       padding: 0 20px;
     }
 
-    /* Header */
     header {
       border-bottom: 1px solid var(--border-subtle);
       background-color: rgba(20, 18, 16, 0.96);
@@ -94,7 +93,6 @@
       text-decoration: none;
     }
 
-    /* Hero & Manifest */
     .hero {
       padding: 64px 0 48px;
       border-bottom: 1px solid var(--border-subtle);
@@ -158,7 +156,6 @@
       font-style: italic;
     }
 
-    /* Sections */
     section {
       padding: 52px 0;
       border-bottom: 1px solid var(--border-subtle);
@@ -183,7 +180,6 @@
       font-size: 0.95rem;
     }
 
-    /* Filter Pills */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -214,7 +210,6 @@
       color: #ffffff;
     }
 
-    /* Grid & Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -230,6 +225,15 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
     }
 
     .card-tag {
@@ -251,6 +255,12 @@
     .card p {
       color: var(--text-muted);
       font-size: 0.95rem;
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
     }
 
     .btn {
@@ -284,7 +294,6 @@
       border-color: var(--accent-rust-hover);
     }
 
-    /* Daily 06:30 Draft Preview */
     .draft-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -359,7 +368,6 @@
       margin-bottom: 4px;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -410,6 +418,11 @@
       white-space: pre-line;
     }
 
+    .modal-source {
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
     footer {
       padding: 32px 0;
       color: var(--text-muted);
@@ -430,7 +443,7 @@
       <a href="#" class="brand">GRAVEL<span>PIRATES</span></a>
       <nav aria-label="Hauptnavigation">
         <a href="#manifest">Haltung</a>
-        <a href="#rubriken">Rubriken</a>
+        <a href="#rubriken">Beiträge &amp; Rubriken</a>
         <a href="#tagesentwurf">06:30 Entwurf</a>
       </nav>
     </div>
@@ -460,7 +473,7 @@
     <section id="rubriken">
       <div class="container">
         <div class="section-header">
-          <h2>Die fünf Rubriken</h2>
+          <h2>Freigegebene Beiträge &amp; Rubriken</h2>
           <p>Filter wählen und Beitragsvorschau öffnen</p>
         </div>
 
@@ -514,11 +527,12 @@
       </div>
       <div class="modal-text" id="modal-body"></div>
       <div class="image-prompt-box" id="modal-note"></div>
+      <div class="modal-source" id="modal-source"></div>
     </div>
   </div>
 
   <script>
-    const pillars = [
+    const defaultPillars = [
       {
         category: "Offroad & Overlanding",
         title: "Reifendruck, Schotter und kühler Kopf",
@@ -587,6 +601,9 @@
       }
     ];
 
+    let allItems = [...defaultPillars];
+    let currentFilter = "all";
+
     const gridEl = document.getElementById("cards-grid");
     const filterBtns = document.querySelectorAll(".filter-btn");
     const topicTabsEl = document.getElementById("topic-tabs");
@@ -598,24 +615,38 @@
     const modalTitleEl = document.getElementById("modal-title");
     const modalBodyEl = document.getElementById("modal-body");
     const modalNoteEl = document.getElementById("modal-note");
+    const modalSourceEl = document.getElementById("modal-source");
     const modalCloseBtn = document.getElementById("modal-close-btn");
 
     let activeDraftIndex = 0;
 
-    function renderCards(filterCategory = "all") {
+    function renderCards(filterCategory = currentFilter) {
+      currentFilter = filterCategory;
       gridEl.innerHTML = "";
       const filtered = filterCategory === "all"
-        ? pillars
-        : pillars.filter(item => item.category === filterCategory);
+        ? allItems
+        : allItems.filter(item => item.category === filterCategory);
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p class="draft-meta">In dieser Rubrik liegen aktuell keine Einträge vor.</p>`;
+        return;
+      }
 
       filtered.forEach((item) => {
         const card = document.createElement("article");
         card.className = "card";
+        const imageHtml = item.image
+          ? `<img class="card-img" src="${item.image}" alt="${item.title}" loading="lazy" />`
+          : "";
+        const dateHtml = item.date ? `<div class="card-date">${item.date}</div>` : "";
+
         card.innerHTML = `
           <div>
+            ${imageHtml}
             <span class="card-tag">${item.category}</span>
             <h3>${item.title}</h3>
             <p>${item.summary}</p>
+            ${dateHtml}
           </div>
           <div>
             <button class="btn" type="button">Beitrag öffnen</button>
@@ -626,11 +657,46 @@
       });
     }
 
+    async function loadPublishedPosts() {
+      try {
+        const res = await fetch("content/posts/posts.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const posts = await res.json();
+        if (!Array.isArray(posts) || posts.length === 0) return;
+
+        const normalized = posts.map(p => ({
+          category: p.category || p.rubrik || "Stahl & Werkbank",
+          title: p.title || p.titel || "Ohne Titel",
+          summary: p.summary || p.kurztext || "",
+          details: p.details || p.body || p.text || p.summary || "",
+          tip: p.tip || p.notiz || "",
+          image: p.image || p.bild || "",
+          date: p.date || p.datum || "",
+          sourceTitle: p.sourceTitle || p.quelle_titel || "",
+          sourceUrl: p.sourceUrl || p.quelle_url || ""
+        }));
+
+        allItems = [...normalized, ...defaultPillars];
+        renderCards(currentFilter);
+      } catch {
+        // Fallback auf Standard-Rubriken, falls posts.json noch leer oder nicht vorhanden ist
+      }
+    }
+
     function openModal(item) {
       modalCategoryEl.textContent = item.category;
       modalTitleEl.textContent = item.title;
       modalBodyEl.textContent = item.details;
-      modalNoteEl.innerHTML = `<strong>Hinweis</strong>${item.tip}`;
+      modalNoteEl.innerHTML = item.tip ? `<strong>Hinweis</strong>${item.tip}` : "";
+      modalNoteEl.style.display = item.tip ? "block" : "none";
+
+      if (item.sourceUrl) {
+        const label = item.sourceTitle || item.sourceUrl;
+        modalSourceEl.innerHTML = `Quelle: <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      } else {
+        modalSourceEl.innerHTML = "";
+      }
+
       modalEl.classList.add("open");
     }
 
@@ -701,6 +767,7 @@
     renderCards();
     renderTopicTabs();
     renderDraft();
+    loadPublishedPosts();
   </script>
 </body>
 </html>
