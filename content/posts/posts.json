@@ -1,13 +1,13 @@
 [
   {
-    "title": "Titel des freigegebenen Beitrags",
+    "title": "Voller Erl oder Klappmesser? Hauptsache die Klinge hält, was sie verspricht",
     "date": "2026-12-16",
     "category": "Stahl & Werkbank",
-    "summary": "Kurze Zusammenfassung für die Karte.",
-    "details": "Ausführlicher Text des Beitrags.",
-    "tip": "Praktischer Hinweis für unterwegs.",
-    "image": "assets/images/dein-bild.jpg",
-    "sourceTitle": "Name der Quelle",
-    "sourceUrl": "https://beispiel.ch/artikel"
+    "summary": "Im Gelände zählt kein Prospekt-Versprechen, sondern ein Stahl, der sauber schneidet und sich scharf halten lässt.",
+    "details": "Auf dem Papier klingen viele neue Messer wie Raumschifftechnik – im echten Einsatz zählt am Ende, ob die Klinge sauber schneidet, im Griff sicher liegt und sich unterwegs wieder scharf machen lässt.",
+    "tip": "Klinge nach feuchtem Einsatz trocknen und leicht einölen, Schneide früh abziehen.",
+    "image": "",
+    "sourceTitle": "Eigene Notiz / Entwurf",
+    "sourceUrl": ""
   }
 ]
