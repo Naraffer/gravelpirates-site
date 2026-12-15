@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "title": "Titel des freigegebenen Beitrags",
+    "date": "2026-12-16",
+    "category": "Stahl & Werkbank",
+    "summary": "Kurze Zusammenfassung für die Karte.",
+    "details": "Ausführlicher Text des Beitrags.",
+    "tip": "Praktischer Hinweis für unterwegs.",
+    "image": "assets/images/dein-bild.jpg",
+    "sourceTitle": "Name der Quelle",
+    "sourceUrl": "https://beispiel.ch/artikel"
+  }
+]
