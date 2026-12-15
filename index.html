@@ -47,6 +47,7 @@
       padding: 0 20px;
     }
 
+    /* Header */
     header {
       border-bottom: 1px solid var(--border-subtle);
       background-color: rgba(20, 18, 16, 0.96);
@@ -76,6 +77,13 @@
       color: var(--accent-rust);
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     nav {
       display: flex;
       gap: 20px;
@@ -93,6 +101,17 @@
       text-decoration: none;
     }
 
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: #000000;
+      display: block;
+    }
+
+    /* Hero & Manifest */
     .hero {
       padding: 64px 0 48px;
       border-bottom: 1px solid var(--border-subtle);
@@ -156,6 +175,7 @@
       font-style: italic;
     }
 
+    /* Sections */
     section {
       padding: 52px 0;
       border-bottom: 1px solid var(--border-subtle);
@@ -180,6 +200,7 @@
       font-size: 0.95rem;
     }
 
+    /* Filter Pills */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -210,6 +231,7 @@
       color: #ffffff;
     }
 
+    /* Grid & Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -294,6 +316,7 @@
       border-color: var(--accent-rust-hover);
     }
 
+    /* Daily 06:30 Draft Preview */
     .draft-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -368,6 +391,7 @@
       margin-bottom: 4px;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -441,11 +465,14 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">GRAVEL<span>PIRATES</span></a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#manifest">Haltung</a>
-        <a href="#rubriken">Beiträge &amp; Rubriken</a>
-        <a href="#tagesentwurf">06:30 Entwurf</a>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Hauptnavigation">
+          <a href="#manifest">Haltung</a>
+          <a href="#rubriken">Beiträge &amp; Rubriken</a>
+          <a href="#tagesentwurf">06:30 Entwurf</a>
+        </nav>
+        <img src="assets/images/logo-gravelpirates.jpg" alt="GRAVELPIRATES Logo" class="header-logo" />
+      </div>
     </div>
   </header>
 
