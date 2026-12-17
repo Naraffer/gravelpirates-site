@@ -306,78 +306,7 @@
       background-color: #322b26;
     }
 
-    .btn-primary {
-      background-color: var(--accent-rust);
-      border-color: var(--accent-rust);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-rust-hover);
-      border-color: var(--accent-rust-hover);
-    }
-
-    /* Daily 06:30 Draft Preview */
-    .draft-panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 24px;
-    }
-
-    .draft-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .topic-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .topic-tab {
-      background-color: var(--bg-surface-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      padding: 7px 12px;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .topic-tab.active {
-      background-color: var(--accent-amber);
-      border-color: var(--accent-amber);
-      color: #141210;
-    }
-
-    .draft-article h3 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-    }
-
-    .draft-meta {
-      font-size: 0.85rem;
-      color: var(--accent-amber);
-      margin-bottom: 14px;
-    }
-
-    .draft-body {
-      color: var(--text-primary);
-      margin-bottom: 16px;
-      white-space: pre-line;
-    }
-
-    .image-prompt-box {
+    .note-box {
       background-color: var(--bg-primary);
       border: 1px dashed var(--border-subtle);
       border-radius: 4px;
@@ -386,7 +315,7 @@
       color: var(--text-muted);
     }
 
-    .image-prompt-box strong {
+    .note-box strong {
       color: var(--text-primary);
       display: block;
       margin-bottom: 4px;
@@ -448,6 +377,11 @@
       font-size: 0.88rem;
     }
 
+    .empty-msg {
+      font-size: 0.85rem;
+      color: var(--accent-amber);
+    }
+
     footer {
       padding: 32px 0;
       color: var(--text-muted);
@@ -470,7 +404,6 @@
         <nav aria-label="Hauptnavigation">
           <a href="#manifest">Haltung</a>
           <a href="#rubriken">Beiträge &amp; Rubriken</a>
-          <a href="#tagesentwurf">06:30 Entwurf</a>
         </nav>
         <img src="assets/images/logogravelpirates.jpg.webp" alt="GRAVELPIRATES Logo" class="header-logo" />
       </div>
@@ -501,7 +434,7 @@
     <section id="rubriken">
       <div class="container">
         <div class="section-header">
-          <h2>Freigegebene Beiträge &amp; Rubriken</h2>
+          <h2>Beiträge &amp; Rubriken</h2>
           <p>Filter wählen und Beitragsvorschau öffnen</p>
         </div>
 
@@ -519,30 +452,12 @@
         <div class="grid" id="cards-grid"></div>
       </div>
     </section>
-
-    <section id="tagesentwurf">
-      <div class="container">
-        <div class="section-header">
-          <h2>Täglicher Entwurf (06:30 Uhr)</h2>
-          <p>Rotierender Themen-Entwurf zur Prüfung und Freigabe</p>
-        </div>
-
-        <div class="draft-panel">
-          <div class="draft-controls">
-            <div class="topic-tabs" id="topic-tabs"></div>
-            <button class="btn btn-primary" id="copy-draft-btn" type="button">Entwurf kopieren</button>
-          </div>
-
-          <article class="draft-article" id="draft-content"></article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>gravelpirates.com</strong> — Dunkle Erdtöne, klare Kante, eigene Freigabe vor dem Livegang.</div>
-      <div>Entwürfe landen erst nach Prüfung in den veröffentlichten Beiträgen.</div>
+      <div><strong>gravelpirates.com</strong> — Dunkle Erdtöne, klare Kante.</div>
+      <div>Veröffentlichte Beiträge aus der Rubriken-Übersicht.</div>
     </div>
   </footer>
 
@@ -556,7 +471,7 @@
         <button class="modal-close" id="modal-close-btn" type="button" aria-label="Schließen">✕</button>
       </div>
       <div class="modal-text" id="modal-body"></div>
-      <div class="image-prompt-box" id="modal-note"></div>
+      <div class="note-box" id="modal-note"></div>
       <div class="modal-source" id="modal-source"></div>
     </div>
   </div>
@@ -614,59 +529,11 @@
       }
     ];
 
-    const dailyDrafts = [
-      {
-        topic: "Messer",
-        headline: "Voller Erl oder Klappmesser? Hauptsache die Klinge hält, was sie verspricht",
-        meta: "Rubrik: Stahl & Werkbank • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Auf dem Papier klingen viele neue Messer wie Raumschifftechnik – im echten Einsatz zählt am Ende, ob die Klinge sauber schneidet, im Griff sicher liegt und sich unterwegs wieder scharf machen lässt.\n\nEin durchgehender voller Erl hält bei harter Arbeit und Hebelkräften deutlich mehr aus als ein Gelenk am Klappmesser – aber auch der beste Stahl nützt nichts, wenn die Schneide nicht stimmt.",
-        imagePrompt: "Moody editorial photograph in dark earth tones, weathered man around 50 with salt-and-pepper beard in dark waxed jacket inspecting a sturdy bushcraft knife by a dim wooden workbench, natural side light, no text."
-      },
-      {
-        topic: "Camp-Lifehack",
-        headline: "Warum das beste Camp-Setup schon vor der Dämmerung steht",
-        meta: "Rubrik: Camp & Survival • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Nichts testet die Geduld zuverlässiger als ein Lageraufbau im Halbdunkel, wenn der Wind auffrischt und die Hälfte der Ausrüstung irgendwo ganz unten liegt.\n\nWer den Platz früh wählt, Windrichtung und Boden prüft und Feuerholz rechtzeitig zusammensucht, hat abends Ruhe. Das ist kein Geheimwissen, sondern schlicht Erfahrung aus zu vielen hastigen Abenden.",
-        imagePrompt: "Dark earth-toned outdoor scene at dusk in rugged highlands, canvas tarp and camp setup beside a classic off-road vehicle, glowing embers in a small fire pit, overcast moody atmosphere, no text."
-      },
-      {
-        topic: "Frischluft",
-        headline: "Kopf aus dem Lärm, Füße auf den Boden",
-        meta: "Rubrik: Frischluft & Resilienz • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Für einen klaren Kopf braucht es selten ein neues Trend-Ritual – oft reicht ein langer Weg durch frische Luft, ehrliche Bewegung und ein paar Stunden ohne ständiges Piepen.\n\nGerade wer viel Verantwortung trägt und ständig erreichbar ist, merkt nach zwei Stunden draußen: Belastbarkeit entsteht durch echte Erfahrung und Erholung, nicht durch laute Sprüche.",
-        imagePrompt: "Atmospheric dark earth-toned landscape in misty mountain terrain, weathered man around 50 in dark outdoor gear walking along a gravel trail, muted slate and moss tones, realistic photography, no text."
-      },
-      {
-        topic: "Genuss am Feuer",
-        headline: "Wenn die Etappe zu Ende ist, wird das Glas ruhiger",
-        meta: "Rubrik: Feuer & Glas • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Nach einer langen Strecke braucht niemand eine Vorlesung über Geschmacksnoten – ein guter Rum, ein charaktervoller Whisky oder eine Zigarre am ruhigen Feuer passen genau dann, wenn der Tag erledigt ist.\n\nKein Getue, kein Angeber-Vokabular: einfach ein sauberer Abschluss mit Haltung und Zeit.",
-        imagePrompt: "Warm dark earth-toned evening scene, heavy glass with amber whisky and a lit cigar resting on dark wood beside low glowing fire embers, moody club-like lighting, no text."
-      },
-      {
-        topic: "Notfallvorsorge",
-        headline: "Vorräte und Stromausfall: lieber nüchtern planen als im Dunkeln improvisieren",
-        meta: "Rubrik: Notfallvorsorge & Prep • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Notfallvorsorge hat nichts mit Weltuntergangs-Kino zu tun, sondern mit Eigenständigkeit, wenn Netz, Wasser oder Versorgung kurzzeitig haken.\n\nEin paar Liter Trinkwasser, haltbare Lebensmittel, Licht, Wärme und ein klarer Plan für den Ernstfall nehmen den Stress raus – lange bevor überhaupt etwas passiert.",
-        imagePrompt: "Moody editorial photograph in dark earth tones, organized gear shelf in a dim utility room with jerrycans, lantern, radio and rugged equipment, natural low-key light, no text."
-      },
-      {
-        topic: "Waffen & Schiessen",
-        headline: "Saubere Grundlagen, Pflege und Ruhe am Abzug",
-        meta: "Rubrik: Schiessen & Waffen • Entwurf 06:30 Uhr (Quelle + Bild-Prompt einfügen)",
-        body: "Beim Schießen zeigt sich sofort, ob jemand sauber arbeitet oder nur Hektik macht: sichere Handhabung, saubere Visierung, ruhige Atmung und ehrliche Wartung zählen mehr als jedes Zubehörteil.\n\nWer seine Ausrüstung kennt, pflegt und diszipliniert trainiert, bleibt auch unter Druck sachlich und verlässlich.",
-        imagePrompt: "Dark earth-toned studio-style photograph on a dark wooden bench with cleaning mat, brass brush, oil cloth and moody side lighting, understated tactical and workshop atmosphere, no text."
-      }
-    ];
-
     let allItems = [...defaultPillars];
     let currentFilter = "all";
 
     const gridEl = document.getElementById("cards-grid");
     const filterBtns = document.querySelectorAll(".filter-btn");
-    const topicTabsEl = document.getElementById("topic-tabs");
-    const draftContentEl = document.getElementById("draft-content");
-    const copyDraftBtn = document.getElementById("copy-draft-btn");
 
     const modalEl = document.getElementById("detail-modal");
     const modalCategoryEl = document.getElementById("modal-category");
@@ -676,8 +543,6 @@
     const modalSourceEl = document.getElementById("modal-source");
     const modalCloseBtn = document.getElementById("modal-close-btn");
 
-    let activeDraftIndex = 0;
-
     function renderCards(filterCategory = currentFilter) {
       currentFilter = filterCategory;
       gridEl.innerHTML = "";
@@ -686,7 +551,7 @@
         : allItems.filter(item => item.category === filterCategory);
 
       if (filtered.length === 0) {
-        gridEl.innerHTML = `<p class="draft-meta">In dieser Rubrik liegen aktuell keine Einträge vor.</p>`;
+        gridEl.innerHTML = `<p class="empty-msg">In dieser Rubrik liegen aktuell keine Einträge vor.</p>`;
         return;
       }
 
@@ -762,56 +627,12 @@
       modalEl.classList.remove("open");
     }
 
-    function renderTopicTabs() {
-      topicTabsEl.innerHTML = "";
-      dailyDrafts.forEach((draft, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `topic-tab ${idx === activeDraftIndex ? "active" : ""}`;
-        btn.textContent = draft.topic;
-        btn.addEventListener("click", () => {
-          activeDraftIndex = idx;
-          renderTopicTabs();
-          renderDraft();
-        });
-        topicTabsEl.appendChild(btn);
-      });
-    }
-
-    function renderDraft() {
-      const draft = dailyDrafts[activeDraftIndex];
-      draftContentEl.innerHTML = `
-        <h3>${draft.headline}</h3>
-        <div class="draft-meta">${draft.meta}</div>
-        <div class="draft-body">${draft.body}</div>
-        <div class="image-prompt-box">
-          <strong>Bild-Prompt (dunkle Erdtöne)</strong>
-          ${draft.imagePrompt}
-        </div>
-      `;
-    }
-
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         renderCards(btn.dataset.filter);
       });
-    });
-
-    copyDraftBtn.addEventListener("click", async () => {
-      const draft = dailyDrafts[activeDraftIndex];
-      const plainText = `${draft.headline}\n\n${draft.body}\n\nBild-Prompt: ${draft.imagePrompt}`;
-      try {
-        await navigator.clipboard.writeText(plainText);
-        const oldText = copyDraftBtn.textContent;
-        copyDraftBtn.textContent = "Kopiert";
-        setTimeout(() => {
-          copyDraftBtn.textContent = oldText;
-        }, 1600);
-      } catch {
-        copyDraftBtn.textContent = "Kopieren nicht möglich";
-      }
     });
 
     modalCloseBtn.addEventListener("click", closeModal);
@@ -823,9 +644,8 @@
     });
 
     renderCards();
-    renderTopicTabs();
-    renderDraft();
     loadPublishedPosts();
   </script>
 </body>
 </html>
+```[cite: 1]
